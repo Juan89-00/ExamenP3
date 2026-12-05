@@ -1,0 +1,200 @@
+/* styles.css: estilos de login.html y catalogo.html */
+
+/* Quita márgenes y relleno por defecto; el ancho incluye borde y relleno */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+/* Fondo gris claro y letra base de todas las páginas */
+body {
+    font-family: Arial, sans-serif;
+    background: #d9d9d9;
+    color: #555;
+    min-height: 100vh;
+}
+
+/* ---------- Login ---------- */
+/* Página del login: ocupa toda la pantalla con fondo gris oscuro */
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #6b6b6b;
+}
+
+/* Contenedor del título y del formulario */
+.login {
+    flex: 1;
+    background: #6b6b6b;
+    padding: 30px 20px 35px;
+    text-align: center;
+    color: #e8e8e8;
+}
+
+/* Título "Inicio de sesión" */
+.login h1 { font-size: 26px; margin-bottom: 30px; }
+
+/* Formulario: columna centrada con espacio entre campos */
+.login form {
+    max-width: 320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+/* Campos de usuario y contraseña */
+.login input {
+    width: 100%;
+    padding: 6px 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    color: #e8e8e8;
+    background: #6b6b6b;
+    border: 2px solid #333;
+}
+
+/* El texto de ayuda usa el mismo color claro */
+.login input::placeholder { color: #e8e8e8; }
+
+/* Botón redondeado del login */
+.btn-login {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 14px;
+    background: #c9d3dc;
+    color: #222;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Botón un poco más oscuro al pasar el mouse */
+.btn-login:hover { background: #b3c0cc; }
+
+/* Mensaje de error o aviso (rojo claro); conserva su altura aunque esté vacío */
+.mensaje { min-height: 18px; color: #ffb4b4; font-size: 13px; }
+
+/* ---------- Catálogo ---------- */
+/* Cabecera del catálogo: título al centro, usuario a la izquierda y botón a la derecha */
+.catalogo-cabecera {
+    position: relative;
+    text-align: center;
+    padding: 12px 20px 4px;
+}
+
+/* Título "Catalogo" */
+.catalogo-cabecera h2 { font-size: 24px; color: #666; }
+
+/* Botón "Cerrar sesión" (esquina derecha); font-family hace que el botón use la misma letra que la página */
+.salir {
+    font-family: inherit;
+    text-decoration: none;
+    position: absolute;
+    right: 16px;
+    top: 14px;
+    padding: 5px 10px;
+    border: 1px solid #888;
+    border-radius: 6px;
+    background: #d9d9d9;
+    color: #444;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Nombre del usuario que inició sesión (esquina izquierda) */
+.usuario-activo {
+    position: absolute;
+    left: 16px;
+    top: 17px;
+    font-size: 12px;
+}
+
+/* Zona principal: la rejilla de frutas y el cuadro lateral lado a lado */
+.catalogo {
+    display: flex;
+    gap: 12px;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 10px 16px 24px;
+}
+
+/* Rejilla de 3 columnas con las tarjetas de frutas */
+.rejilla {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 12px;
+}
+
+/* Tarjeta de cada fruta y su título */
+.fruta { text-align: center; }
+.fruta h3 { font-size: 14px; margin-bottom: 4px; color: #666; }
+
+/* Caja (botón) que contiene la imagen de la fruta */
+.caja {
+    height: 52px;
+    border: 2px solid #444;
+    background: #d9d9d9;
+    font-size: 30px;
+    line-height: 48px;
+    cursor: pointer;
+}
+
+/* Caja más oscura al pasar el mouse o cuando está elegida */
+.caja:hover, .caja.activa { background: #c4c4c4; }
+
+/* Cuadro lateral con el detalle de la fruta elegida */
+.lateral {
+    width: 70px;
+    min-height: 200px;
+    border: 2px solid #444;
+    background: #d9d9d9;
+    padding: 6px;
+    font-size: 11px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Nombre de la fruta dentro del cuadro lateral */
+.lateral strong { display: block; margin: 4px 0; font-size: 12px; }
+/* Texto rojo cuando la fruta está agotada */
+.agotado { color: #b00020; font-weight: bold; }
+
+/* Pantallas pequeñas (celular): el cuadro lateral pasa arriba y ocupa todo el ancho */
+@media (max-width: 480px) {
+    .catalogo { flex-direction: column-reverse; }
+    .lateral { width: 100%; min-height: 70px; }
+    .usuario-activo { display: none; }
+}
+
+/* Mensaje en verde (aviso de éxito) */
+.mensaje.ok { color: #b9f5c4; }
+
+/* Enlaces con apariencia de botón */
+a.enlace {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+a.enlace[hidden] { display: none; }
+
+
+/* Imágenes de las frutas: la caja se centra y recorta lo que sobre */
+.caja {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    overflow: hidden;
+}
+
+/* La imagen llena la caja sin deformarse */
+.imagen-fruta {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

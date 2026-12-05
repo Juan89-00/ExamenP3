@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- login.html: pantalla de inicio de sesión -->
+<!-- Al enviar el formulario, el servidor valida los datos y, si son correctos, manda directo al catálogo -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión</title>
+    <!-- Estilos del login y del catálogo (fondo gris, campos y botones) -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<!-- pagina-login: clase que pone el fondo gris de esta pantalla -->
+<body class="pagina-login">
+    <section class="login">
+        <h1>Inicio de sesión</h1>
+
+        <!-- action="/login" y method="post": envía usuario y contrasena a POST /login (authRoutes -> authController.iniciarSesion) -->
+        <!-- Los "name" de los campos (usuario, contrasena) son los que lee el servidor en req.body -->
+        <form action="/login" method="post">
+            <input type="text" id="usuario" name="usuario" placeholder="Introduzca su usuario" required>
+            <input type="password" id="contrasena" name="contrasena" placeholder="Introdusca la contraseña" required>
+
+            <!-- Aquí se muestra el mensaje de error o aviso (lo llena login.js) -->
+            <p id="mensaje" class="mensaje"></p>
+
+            <!-- Único botón de la pantalla: inicia sesión -->
+            <button type="submit" class="btn-login">Iniciar sesión</button>
+        </form>
+    </section>
+
+    <!-- login.js muestra en #mensaje el aviso que manda el servidor por la URL -->
+    <script src="js/login.js"></script>
+</body>
+</html>

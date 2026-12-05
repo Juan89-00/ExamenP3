@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- catalogo.html: catálogo de frutas -->
+<!-- Se llega aquí después de iniciar sesión (POST /login -> GET /catalogo -> catalogo.html); catalogo.js llena los datos -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo</title>
+    <!-- Mismos estilos que el login -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="catalogo-cabecera">
+        <!-- Aquí catalogo.js escribe el nombre del usuario que inició sesión -->
+        <span id="usuarioActivo" class="usuario-activo"></span>
+        <h2>Catalogo</h2>
+
+        <!-- Envía POST /logout: el servidor destruye la sesión y regresa al login -->
+        <form action="/logout" method="post">
+            <button type="submit" id="btnSalir" class="salir">Cerrar sesión</button>
+        </form>
+    </header>
+
+    <main class="catalogo">
+        <!-- rejilla: catalogo.js crea aquí una tarjeta por cada fruta -->
+        <div id="rejilla" class="rejilla"></div>
+        <!-- lateral: cuadro donde catalogo.js muestra el precio y el stock de la fruta elegida -->
+        <aside id="lateral" class="lateral">Selecciona una fruta</aside>
+    </main>
+
+    <!-- catalogo.js lee los datos de la URL y llena la página -->
+    <script src="js/catalogo.js"></script>
+</body>
+</html>
